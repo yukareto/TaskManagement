@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク管理ボード</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>タスク管理ボード</h1>
+  </header>
+
+  <main id="board">
+    <section class="column" data-status="todo">
+      <h2>未着手 <span class="count"></span></h2>
+      <div class="card-list" data-status="todo"></div>
+      <button class="add-btn" data-status="todo">＋ カードを追加</button>
+    </section>
+    <section class="column" data-status="doing">
+      <h2>作業中 <span class="count"></span></h2>
+      <div class="card-list" data-status="doing"></div>
+      <button class="add-btn" data-status="doing">＋ カードを追加</button>
+    </section>
+    <section class="column" data-status="done">
+      <h2>終了 <span class="count"></span></h2>
+      <div class="card-list" data-status="done"></div>
+      <button class="add-btn" data-status="done">＋ カードを追加</button>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h3 id="dialog-title">カードを追加</h3>
+      <label>タイトル(必須)
+        <input type="text" id="f-title" required maxlength="100">
+      </label>
+      <label>説明・メモ
+        <textarea id="f-desc" rows="4"></textarea>
+      </label>
+      <label>優先度
+        <select id="f-priority">
+          <option value="high">高</option>
+          <option value="mid" selected>中</option>
+          <option value="low">低</option>
+        </select>
+      </label>
+      <label>期限
+        <input type="date" id="f-due">
+      </label>
+      <div class="actions">
+        <button type="button" id="btn-delete" class="danger">削除</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-cancel">キャンセル</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
